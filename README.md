@@ -4,6 +4,12 @@ Community site for 10th class students who reside in Pollopalli Gram Panchayat t
 
 Students enter marks on the form. They do not upload a memo. Selected students are called to verify the result or asked to send the marks memo. Intermediate students are not eligible.
 
+Always-on public page: [https://isjustabhi.github.io/pollopalli/](https://isjustabhi.github.io/pollopalli/)
+
+Application form: [https://docs.google.com/forms/d/e/1FAIpQLScp84kT43m_IWTYEDIjk9RbFE9rmjaWCH-lnkJCxOJxGWuMcg/viewform](https://docs.google.com/forms/d/e/1FAIpQLScp84kT43m_IWTYEDIjk9RbFE9rmjaWCH-lnkJCxOJxGWuMcg/viewform)
+
+Form responses: [https://docs.google.com/forms/d/12YaH5MpXwj2cREIk6U5I4wgI0_t9xJiP8fK0U0tDB_s/edit](https://docs.google.com/forms/d/12YaH5MpXwj2cREIk6U5I4wgI0_t9xJiP8fK0U0tDB_s/edit)
+
 ## Run locally
 
 ```bash
