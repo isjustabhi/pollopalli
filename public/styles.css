@@ -92,6 +92,7 @@ legend span {
 
 .choice-grid, .two-col, .info-grid, .filters { display: grid; gap: 12px; }
 .choice-grid { grid-template-columns: repeat(3, 1fr); }
+.choice-grid.single { grid-template-columns: 1fr; }
 .two-col, .filters { grid-template-columns: 1fr 1fr; }
 .choice {
   display: grid;

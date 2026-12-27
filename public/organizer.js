@@ -71,6 +71,7 @@ function rowHtml(item) {
     <td>
       <strong>${escapeHtml(item.fullName)}</strong>
       <small>${escapeHtml(item.village)} · ${escapeHtml(item.schoolName)}</small>
+      <small>${escapeHtml(item.phone || "")}</small>
     </td>
     <td>
       ${escapeHtml(item.categoryLabel)} · ${escapeHtml(item.examYear)}
@@ -80,7 +81,6 @@ function rowHtml(item) {
     <td>${item.percentage.toFixed(2)}</td>
     <td><span class="status ${item.status}">${item.status}</span></td>
     <td class="row-actions">
-      <a href="/api/organizer/applications/${item.id}/memo" target="_blank" rel="noreferrer">Memo</a>
       <button type="button" data-id="${item.id}" data-status="approved">Approve</button>
       <button type="button" data-id="${item.id}" data-status="rejected">Reject</button>
     </td>

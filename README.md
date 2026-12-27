@@ -1,6 +1,8 @@
 # Pollopalli Student Merit Gift
 
-Community site for students who reside in Pollopalli Gram Panchayat to submit official board exam results for a small merit gift.
+Community site for 10th class students who reside in Pollopalli Gram Panchayat to submit official SSC results for a ₹5,000 merit gift.
+
+Students enter marks on the form. They do not upload a memo. Selected students are called to verify the result or asked to send the marks memo. Intermediate students are not eligible.
 
 ## Run locally
 
@@ -16,6 +18,4 @@ Set `ORGANIZER_PASSWORD` in `.env` before sharing the site.
 
 ## What is stored
 
-Applications and marks memos stay on the server in `data/` and `uploads/`. They are not shown on a public leaderboard.
-
-On Render, set `ORGANIZER_PASSWORD` and `SESSION_SECRET`. For durable uploads, attach a persistent disk and point `DATA_DIR` and `UPLOAD_DIR` at folders on that disk.
+Application details stay on the server in `data/`. They are not shown on a public leaderboard.

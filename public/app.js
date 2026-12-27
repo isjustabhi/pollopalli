@@ -1,33 +1,15 @@
-const BOARDS = {
-  ssc: ["AP SSC / DGE", "Telangana SSC / DGE"],
-  inter1: ["AP Intermediate", "Telangana Intermediate"],
-  inter2: ["AP Intermediate", "Telangana Intermediate"],
-};
+const BOARDS = ["AP SSC / DGE", "Telangana SSC / DGE"];
 
 const form = document.getElementById("merit-form");
 const boardSelect = form.board;
 const percentageEl = document.getElementById("percentage");
-const fileNameEl = document.getElementById("file-name");
 const errorEl = document.getElementById("form-error");
 const successEl = document.getElementById("form-success");
-const memoInput = document.getElementById("memo");
 
-form.querySelectorAll('input[name="category"]').forEach((input) => {
-  input.addEventListener("change", () => {
-    const boards = BOARDS[input.value] || [];
-    boardSelect.innerHTML = boards.map((board) => `<option value="${board}">${board}</option>`).join("");
-    form.maximumPossible.value = input.value === "ssc" ? "600" : "470";
-    updatePercentage();
-  });
-});
+boardSelect.innerHTML = BOARDS.map((board) => `<option value="${board}">${board}</option>`).join("");
 
 ["marksObtained", "maximumPossible"].forEach((name) => {
   form[name].addEventListener("input", updatePercentage);
-});
-
-memoInput.addEventListener("change", () => {
-  const file = memoInput.files[0];
-  fileNameEl.textContent = file ? file.name : "No file chosen";
 });
 
 form.addEventListener("submit", async (event) => {
@@ -35,24 +17,33 @@ form.addEventListener("submit", async (event) => {
   errorEl.hidden = true;
   successEl.hidden = true;
 
-  const file = memoInput.files[0];
-  if (file && file.size > 5 * 1024 * 1024) {
-    showError("Marks memo must be 5 MB or smaller.");
-    return;
-  }
-
-  const data = new FormData(form);
-  if (!form.reside.checked) data.delete("reside");
-  if (!form.accuracy.checked) data.delete("accuracy");
-  if (!form.consent.checked) data.delete("consent");
+  const data = {
+    category: "ssc",
+    fullName: form.fullName.value,
+    village: form.village.value,
+    schoolName: form.schoolName.value,
+    phone: form.phone.value,
+    examYear: form.examYear.value,
+    board: form.board.value,
+    resultType: form.resultType.value,
+    marksObtained: form.marksObtained.value,
+    maximumPossible: form.maximumPossible.value,
+    reside: form.reside.checked ? "yes" : "",
+    accuracy: form.accuracy.checked ? "yes" : "",
+    consent: form.consent.checked ? "yes" : "",
+  };
 
   try {
-    const response = await fetch("/api/applications", { method: "POST", body: data });
+    const response = await fetch("/api/applications", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || "Could not submit the application.");
     form.reset();
-    boardSelect.innerHTML = '<option value="">Select exam category first</option>';
-    fileNameEl.textContent = "No file chosen";
+    form.category.checked = true;
+    boardSelect.innerHTML = BOARDS.map((board) => `<option value="${board}">${board}</option>`).join("");
     percentageEl.textContent = "—";
     form.examYear.value = "2026";
     form.maximumPossible.value = "600";
