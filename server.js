@@ -7,11 +7,12 @@ const multer = require("multer");
 loadEnv();
 
 const PORT = Number(process.env.PORT || 3000);
+const HOST = process.env.HOST || "0.0.0.0";
 const ORGANIZER_PASSWORD = process.env.ORGANIZER_PASSWORD || "pollopalli-organizer";
 const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString("hex");
 const ROOT = __dirname;
-const DATA_DIR = path.join(ROOT, "data");
-const UPLOAD_DIR = path.join(ROOT, "uploads");
+const DATA_DIR = process.env.DATA_DIR || path.join(ROOT, "data");
+const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(ROOT, "uploads");
 const DB_FILE = path.join(DATA_DIR, "applications.json");
 const MAX_FILE_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["application/pdf", "image/jpeg", "image/png", "image/webp"]);
@@ -50,6 +51,10 @@ app.disable("x-powered-by");
 app.use(express.json({ limit: "32kb" }));
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(ROOT, "public")));
+
+app.get("/health", (_req, res) => {
+  res.json({ ok: true });
+});
 
 app.post("/api/applications", (req, res) => {
   upload.single("memo")(req, res, (err) => {
@@ -135,8 +140,8 @@ app.use((err, _req, res, _next) => {
   res.status(500).json({ error: err.message || "Something went wrong." });
 });
 
-app.listen(PORT, () => {
-  console.log(`Pollopalli Student Merit Gift running at http://localhost:${PORT}`);
+app.listen(PORT, HOST, () => {
+  console.log(`Pollopalli Student Merit Gift running at http://${HOST}:${PORT}`);
 });
 
 function parseApplication(body, file) {

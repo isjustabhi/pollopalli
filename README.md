@@ -17,3 +17,5 @@ Set `ORGANIZER_PASSWORD` in `.env` before sharing the site.
 ## What is stored
 
 Applications and marks memos stay on the server in `data/` and `uploads/`. They are not shown on a public leaderboard.
+
+On Render, set `ORGANIZER_PASSWORD` and `SESSION_SECRET`. For durable uploads, attach a persistent disk and point `DATA_DIR` and `UPLOAD_DIR` at folders on that disk.
