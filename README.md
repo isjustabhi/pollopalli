@@ -2,7 +2,7 @@
 
 Community site for 10th class students who reside in Pollopalli Gram Panchayat to submit official SSC results for a small merit gift.
 
-Students enter 10th class marks out of 600 and upload a photo or PDF of the marks sheet. Google sign-in is required for the file upload. Intermediate students are not eligible.
+Students enter 10th class marks out of 600. Google sign-in is not required. Intermediate students are not eligible.
 
 Always-on public page: [https://isjustabhi.github.io/pollopalli/](https://isjustabhi.github.io/pollopalli/)
 
