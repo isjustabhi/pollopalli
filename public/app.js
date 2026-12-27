@@ -3,9 +3,7 @@ const percentageEl = document.getElementById("percentage");
 const errorEl = document.getElementById("form-error");
 const successEl = document.getElementById("form-success");
 
-["marksObtained", "maximumPossible"].forEach((name) => {
-  form[name].addEventListener("input", updatePercentage);
-});
+form.marksObtained.addEventListener("input", updatePercentage);
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -23,7 +21,7 @@ form.addEventListener("submit", async (event) => {
     board: form.board.value,
     resultType: "year-only",
     marksObtained: form.marksObtained.value,
-    maximumPossible: form.maximumPossible.value,
+    maximumPossible: "600",
     reside: agreed,
     accuracy: agreed,
     consent: agreed,
@@ -40,7 +38,6 @@ form.addEventListener("submit", async (event) => {
     form.reset();
     percentageEl.textContent = "—";
     form.examYear.value = "2026";
-    form.maximumPossible.value = "600";
     successEl.textContent = payload.message;
     successEl.hidden = false;
     successEl.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -52,10 +49,9 @@ form.addEventListener("submit", async (event) => {
 
 function updatePercentage() {
   const obtained = Number(form.marksObtained.value);
-  const maximum = Number(form.maximumPossible.value);
-  if (!form.marksObtained.value || !maximum) {
+  if (!form.marksObtained.value) {
     percentageEl.textContent = "—";
     return;
   }
-  percentageEl.textContent = `${((obtained / maximum) * 100).toFixed(2)}%`;
+  percentageEl.textContent = `${((obtained / 600) * 100).toFixed(2)}%`;
 }

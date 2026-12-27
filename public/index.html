@@ -52,16 +52,11 @@
           </select>
         </label>
       </div>
-      <div class="two-col">
-        <label>
-          Marks
-          <input name="marksObtained" type="number" min="0" step="0.01" inputmode="decimal" required />
-        </label>
-        <label>
-          Out of
-          <input name="maximumPossible" type="number" min="1" step="0.01" value="600" inputmode="decimal" required />
-        </label>
-      </div>
+      <label>
+        Marks out of 600
+        <input name="marksObtained" type="number" min="0" max="600" step="0.01" inputmode="decimal" required />
+      </label>
+      <input type="hidden" name="maximumPossible" value="600" />
       <p class="percent-line">Percentage <strong id="percentage">—</strong></p>
 
       <label class="check">

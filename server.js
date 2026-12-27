@@ -120,8 +120,8 @@ function parseApplication(body) {
   if (!CATEGORIES[category].boards.includes(board)) throw new Error("Select the board.");
   if (!RESULT_TYPES.has(resultType)) throw new Error("Select the result type.");
   if (!Number.isFinite(marksObtained) || marksObtained < 0) throw new Error("Enter the marks.");
-  if (!Number.isFinite(maximumPossible) || maximumPossible <= 0) throw new Error("Enter the total marks.");
-  if (marksObtained > maximumPossible) throw new Error("Marks cannot be higher than the total.");
+  if (maximumPossible !== 600) throw new Error("Marks must be out of 600.");
+  if (marksObtained > 600) throw new Error("Marks cannot be higher than 600.");
   if (body.reside !== "yes" || body.accuracy !== "yes" || body.consent !== "yes") {
     throw new Error("Confirm the details before submitting.");
   }
