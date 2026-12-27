@@ -1,6 +1,6 @@
 # Pollopalli Student Merit Gift
 
-Community site for 10th class students who reside in Pollopalli Gram Panchayat to submit official SSC results for a ₹5,000 merit gift.
+Community site for 10th class students who reside in Pollopalli Gram Panchayat to submit official SSC results for a small merit gift.
 
 Students enter marks on the form. They do not upload a memo. Selected students are called to verify the result or asked to send the marks memo. Intermediate students are not eligible.
 

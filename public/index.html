@@ -2,170 +2,78 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Pollopalli Student Merit Gift</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans+Telugu:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1f4d38" />
+  <title>Pollopalli Merit Gift</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/">
-      <span class="brand-mark">P</span>
-      <span>
-        <strong>Pollopalli</strong>
-        <small>Student Merit Gift</small>
-      </span>
-    </a>
-    <a class="ghost-link" href="/organizer">Organizer access</a>
+    <a class="brand" href="/">Pollopalli</a>
+    <a class="ghost-link" href="/organizer">Organizer</a>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">Pollopalli Community</p>
-      <h1>A ₹5,000 gift.<br />A big achievement.</h1>
-      <p class="lede">We’re inviting 10th class students who reside within Pollopalli Gram Panchayat to share their official board exam results. The highest scorers will receive a ₹5,000 merit gift.</p>
-      <p class="telugu">మన విద్యార్థుల ప్రతిభను గుర్తిద్దాం.</p>
-      <div class="hero-badge">
-        <span>✦</span>
-        <span class="trophy">🏆</span>
-        <span>✦</span>
+    <section class="intro">
+      <h1>10th class merit gift</h1>
+      <p>For students living in Pollopalli. Selected students will be called to verify marks.</p>
+    </section>
+
+    <form id="merit-form" class="panel" novalidate>
+      <input type="hidden" name="category" value="ssc" />
+      <input type="hidden" name="resultType" value="year-only" />
+
+      <label>
+        Full name
+        <input name="fullName" maxlength="120" autocomplete="name" required />
+      </label>
+      <label>
+        Village
+        <input name="village" maxlength="80" required />
+      </label>
+      <label>
+        School
+        <input name="schoolName" maxlength="160" required />
+      </label>
+      <label>
+        Mobile number
+        <input name="phone" inputmode="tel" autocomplete="tel" maxlength="15" placeholder="10-digit number" required />
+      </label>
+      <div class="two-col">
+        <label>
+          Exam year
+          <input name="examYear" inputmode="numeric" maxlength="4" value="2026" required />
+        </label>
+        <label>
+          Board
+          <select name="board" required>
+            <option value="AP SSC / DGE">AP SSC</option>
+            <option value="Telangana SSC / DGE">Telangana SSC</option>
+          </select>
+        </label>
       </div>
-      <p class="kicker">Student Merit · Excellence in education</p>
-    </section>
-
-    <section class="panel" id="apply">
-      <div class="panel-head">
-        <h2>Apply for the merit gift</h2>
-        <p>All fields marked * are required. This gift is only for 10th class / SSC.</p>
+      <div class="two-col">
+        <label>
+          Marks
+          <input name="marksObtained" type="number" min="0" step="0.01" inputmode="decimal" required />
+        </label>
+        <label>
+          Out of
+          <input name="maximumPossible" type="number" min="1" step="0.01" value="600" inputmode="decimal" required />
+        </label>
       </div>
+      <p class="percent-line">Percentage <strong id="percentage">—</strong></p>
 
-      <form id="merit-form" novalidate>
-        <fieldset>
-          <legend><span>01</span> Exam category *</legend>
-          <div class="choice-grid single">
-            <label class="choice">
-              <input type="radio" name="category" value="ssc" checked required />
-              <strong>10th Class</strong>
-              <em>పదవ తరగతి · SSC only</em>
-            </label>
-          </div>
-        </fieldset>
+      <label class="check">
+        <input type="checkbox" name="agree" value="yes" required />
+        <span>I live in Pollopalli, these marks are correct, and I agree to be contacted if selected.</span>
+      </label>
 
-        <fieldset>
-          <legend><span>02</span> Student details</legend>
-          <label>
-            Full name *
-            <small>పూర్తి పేరు · As shown on your marks memo</small>
-            <input name="fullName" maxlength="120" placeholder="Enter your full name" required />
-          </label>
-          <label>
-            Village / hamlet within Pollopalli Panchayat *
-            <small>గ్రామం పేరు</small>
-            <input name="village" maxlength="80" placeholder="Village or hamlet in our panchayat" required />
-          </label>
-          <label>
-            School name *
-            <small>పాఠశాల / కళాశాల పేరు</small>
-            <input name="schoolName" maxlength="160" placeholder="Full institution name" required />
-          </label>
-          <label>
-            Mobile number *
-            <small>ఫోన్ నంబర్ · Used only if you are selected for verification</small>
-            <input name="phone" inputmode="tel" maxlength="15" placeholder="10-digit mobile number" required />
-          </label>
-          <div class="two-col">
-            <label>
-              Exam year *
-              <input name="examYear" inputmode="numeric" maxlength="4" value="2026" required />
-            </label>
-            <label>
-              Education board *
-              <select name="board" required>
-                <option value="AP SSC / DGE">AP SSC / DGE</option>
-                <option value="Telangana SSC / DGE">Telangana SSC / DGE</option>
-              </select>
-            </label>
-          </div>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>03</span> Marks from your memo</legend>
-          <label>
-            Result type *
-            <select name="resultType" required>
-              <option value="year-only">Year-only marks</option>
-            </select>
-          </label>
-          <div class="two-col">
-            <label>
-              Marks obtained *
-              <input name="marksObtained" type="number" min="0" step="0.01" placeholder="e.g. 580" required />
-            </label>
-            <label>
-              Maximum possible *
-              <input name="maximumPossible" type="number" min="1" step="0.01" value="600" required />
-            </label>
-          </div>
-          <div class="percent-box">
-            <span>Calculated percentage</span>
-            <strong id="percentage">—</strong>
-          </div>
-          <p class="hint">Enter the exact total and maximum shown on your official 10th class memo. No file upload is needed now. Selected students will be called to verify the result or asked to send the marks memo.</p>
-        </fieldset>
-
-        <fieldset>
-          <legend><span>04</span> Consent & declaration</legend>
-          <label class="check">
-            <input type="checkbox" name="reside" value="yes" required />
-            <span>I confirm that I reside within Pollopalli Gram Panchayat.</span>
-          </label>
-          <label class="check">
-            <input type="checkbox" name="accuracy" value="yes" required />
-            <span>I confirm the information is correct and agree that the organizer may use my details to identify merit students. If selected, I will share my marks memo or verify the result by phone. My details will not be publicly displayed.</span>
-          </label>
-          <label class="check">
-            <input type="checkbox" name="consent" value="yes" required />
-            <span>I am 18 or older, or my parent/guardian has given permission for this submission.</span>
-          </label>
-        </fieldset>
-
-        <p class="form-error" id="form-error" hidden></p>
-        <p class="form-success" id="form-success" hidden></p>
-        <button class="submit" type="submit">Submit application</button>
-        <p class="hint center">Your entry will remain pending until reviewed by the organizer. Selected students will be contacted for verification.</p>
-      </form>
-    </section>
-
-    <section class="info-grid">
-      <article>
-        <h3>Who can participate?</h3>
-        <p>Only 10th class students who reside within Pollopalli Gram Panchayat can apply. Intermediate students are not eligible. The merit gift is ₹5,000.</p>
-        <ul class="exam-list">
-          <li><b>10</b> SSC / Class 10</li>
-        </ul>
-      </article>
-      <article>
-        <h3>Keep your official memo ready</h3>
-        <p>You do not upload the memo on this form. If you are selected, we will call you to verify the result or ask you to send the marks memo. Use your board’s official website to obtain it.</p>
-        <ul class="link-list">
-          <li><a href="https://bse.ap.gov.in" target="_blank" rel="noreferrer">AP SSC Results</a><span>Board of Secondary Education</span></li>
-          <li><a href="https://bse.telangana.gov.in" target="_blank" rel="noreferrer">Telangana SSC</a><span>Directorate of Government Examinations</span></li>
-        </ul>
-      </article>
-      <article>
-        <h3>🔒 Private by design</h3>
-        <p>Student details are accessible through the protected organizer dashboard, not a public leaderboard. Marks memos are collected later only from selected students.</p>
-        <p class="fine">Independent community appreciation initiative, not affiliated with any government or education board.</p>
-      </article>
-    </section>
+      <p class="form-error" id="form-error" hidden></p>
+      <p class="form-success" id="form-success" hidden></p>
+      <button class="submit" type="submit">Submit</button>
+    </form>
   </main>
-
-  <footer>
-    <strong>Pollopalli Student Merit Gift</strong>
-    <span>Knowledge • Effort • Achievement</span>
-  </footer>
   <script src="/app.js"></script>
 </body>
 </html>

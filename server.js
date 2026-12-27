@@ -39,7 +39,7 @@ app.post("/api/applications", (req, res) => {
     writeApplications(records);
     res.status(201).json({
       id: application.id,
-      message: "Your entry will remain pending until reviewed by the organizer. Selected students will be contacted for verification.",
+      message: "Submitted. Selected students will be called to verify marks.",
     });
   } catch (error) {
     res.status(400).json({ error: error.message });
@@ -112,18 +112,18 @@ function parseApplication(body) {
   const maximumPossible = Number(body.maximumPossible);
 
   if (category !== "ssc") throw new Error("This merit gift is only for 10th class / SSC.");
-  if (!fullName) throw new Error("Enter the full name as shown on the marks memo.");
-  if (!village) throw new Error("Enter the village or hamlet within Pollopalli Panchayat.");
-  if (!schoolName) throw new Error("Enter the school or college name.");
-  if (!phone) throw new Error("Enter a valid 10-digit mobile number.");
+  if (!fullName) throw new Error("Enter the full name.");
+  if (!village) throw new Error("Enter the village.");
+  if (!schoolName) throw new Error("Enter the school name.");
+  if (!phone) throw new Error("Enter a 10-digit mobile number.");
   if (!/^\d{4}$/.test(examYear)) throw new Error("Enter a valid exam year.");
-  if (!CATEGORIES[category].boards.includes(board)) throw new Error("Select the education board for this exam.");
+  if (!CATEGORIES[category].boards.includes(board)) throw new Error("Select the board.");
   if (!RESULT_TYPES.has(resultType)) throw new Error("Select the result type.");
-  if (!Number.isFinite(marksObtained) || marksObtained < 0) throw new Error("Enter the marks obtained.");
-  if (!Number.isFinite(maximumPossible) || maximumPossible <= 0) throw new Error("Enter the maximum possible marks.");
-  if (marksObtained > maximumPossible) throw new Error("Marks obtained cannot be higher than the maximum possible.");
+  if (!Number.isFinite(marksObtained) || marksObtained < 0) throw new Error("Enter the marks.");
+  if (!Number.isFinite(maximumPossible) || maximumPossible <= 0) throw new Error("Enter the total marks.");
+  if (marksObtained > maximumPossible) throw new Error("Marks cannot be higher than the total.");
   if (body.reside !== "yes" || body.accuracy !== "yes" || body.consent !== "yes") {
-    throw new Error("Confirm residence, accuracy, and consent before submitting.");
+    throw new Error("Confirm the details before submitting.");
   }
 
   const percentage = Math.round((marksObtained / maximumPossible) * 10000) / 100;

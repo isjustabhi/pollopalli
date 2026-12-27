@@ -4,7 +4,6 @@ const loginForm = document.getElementById("login-form");
 const loginError = document.getElementById("login-error");
 const rowsEl = document.getElementById("app-rows");
 const emptyEl = document.getElementById("dash-empty");
-const categoryFilter = document.getElementById("filter-category");
 const statusFilter = document.getElementById("filter-status");
 
 loginForm.addEventListener("submit", async (event) => {
@@ -30,9 +29,7 @@ document.getElementById("logout-btn").addEventListener("click", async () => {
   loginPanel.hidden = false;
 });
 
-categoryFilter.addEventListener("change", loadApplications);
 statusFilter.addEventListener("change", loadApplications);
-
 checkSession();
 
 async function checkSession() {
@@ -49,7 +46,6 @@ function showDashboard() {
 
 async function loadApplications() {
   const params = new URLSearchParams();
-  if (categoryFilter.value) params.set("category", categoryFilter.value);
   if (statusFilter.value) params.set("status", statusFilter.value);
   const response = await fetch(`/api/organizer/applications?${params}`);
   if (response.status === 401) {
@@ -67,24 +63,19 @@ async function loadApplications() {
 }
 
 function rowHtml(item) {
-  return `<tr>
-    <td>
+  return `<article class="app-card">
+    <div class="app-card-top">
       <strong>${escapeHtml(item.fullName)}</strong>
-      <small>${escapeHtml(item.village)} · ${escapeHtml(item.schoolName)}</small>
-      <small>${escapeHtml(item.phone || "")}</small>
-    </td>
-    <td>
-      ${escapeHtml(item.categoryLabel)} · ${escapeHtml(item.examYear)}
-      <small>${escapeHtml(item.board)} · ${item.resultType === "combined" ? "Combined" : "Year-only"}</small>
-    </td>
-    <td>${item.marksObtained} / ${item.maximumPossible}</td>
-    <td>${item.percentage.toFixed(2)}</td>
-    <td><span class="status ${item.status}">${item.status}</span></td>
-    <td class="row-actions">
+      <span class="status ${item.status}">${item.status}</span>
+    </div>
+    <p>${escapeHtml(item.village)} · ${escapeHtml(item.schoolName)}</p>
+    <p>${escapeHtml(item.phone || "")} · ${escapeHtml(item.board)} · ${escapeHtml(item.examYear)}</p>
+    <p>${item.marksObtained} / ${item.maximumPossible} · ${item.percentage.toFixed(2)}%</p>
+    <div class="row-actions">
       <button type="button" data-id="${item.id}" data-status="approved">Approve</button>
       <button type="button" data-id="${item.id}" data-status="rejected">Reject</button>
-    </td>
-  </tr>`;
+    </div>
+  </article>`;
 }
 
 async function updateStatus(id, status) {
