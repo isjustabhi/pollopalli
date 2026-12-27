@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pollopalli Student Merit Gift</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans+Telugu:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">P</span>
+      <span>
+        <strong>Pollopalli</strong>
+        <small>Student Merit Gift</small>
+      </span>
+    </a>
+    <a class="ghost-link" href="/organizer">Organizer access</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Pollopalli Community</p>
+      <h1>A small gift.<br />A big achievement.</h1>
+      <p class="lede">We’re inviting students who reside within Pollopalli Gram Panchayat to share their official board exam results so we can recognize the highest scorers with a small gift.</p>
+      <p class="telugu">మన విద్యార్థుల ప్రతిభను గుర్తిద్దాం.</p>
+      <div class="hero-badge">
+        <span>✦</span>
+        <span class="trophy">🏆</span>
+        <span>✦</span>
+      </div>
+      <p class="kicker">Student Merit · Excellence in education</p>
+    </section>
+
+    <section class="panel" id="apply">
+      <div class="panel-head">
+        <h2>Apply for the merit gift</h2>
+        <p>All fields marked * are required. Submit each exam separately.</p>
+      </div>
+
+      <form id="merit-form" novalidate>
+        <fieldset>
+          <legend><span>01</span> Exam category *</legend>
+          <div class="choice-grid">
+            <label class="choice">
+              <input type="radio" name="category" value="ssc" required />
+              <strong>10th Class</strong>
+              <em>పదవ తరగతి</em>
+            </label>
+            <label class="choice">
+              <input type="radio" name="category" value="inter1" />
+              <strong>Inter 1st Year</strong>
+              <em>ఇంటర్ మొదటి సంవత్సరం</em>
+            </label>
+            <label class="choice">
+              <input type="radio" name="category" value="inter2" />
+              <strong>Inter 2nd Year</strong>
+              <em>ఇంటర్ రెండవ సంవత్సరం</em>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>02</span> Student details</legend>
+          <label>
+            Full name *
+            <small>పూర్తి పేరు · As shown on your marks memo</small>
+            <input name="fullName" maxlength="120" placeholder="Enter your full name" required />
+          </label>
+          <label>
+            Village / hamlet within Pollopalli Panchayat *
+            <small>గ్రామం పేరు</small>
+            <input name="village" maxlength="80" placeholder="Village or hamlet in our panchayat" required />
+          </label>
+          <label>
+            School name *
+            <small>పాఠశాల / కళాశాల పేరు</small>
+            <input name="schoolName" maxlength="160" placeholder="Full institution name" required />
+          </label>
+          <div class="two-col">
+            <label>
+              Exam year *
+              <input name="examYear" inputmode="numeric" maxlength="4" value="2026" required />
+            </label>
+            <label>
+              Education board *
+              <select name="board" required>
+                <option value="">Select exam category first</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>03</span> Marks from your memo</legend>
+          <label>
+            Result type *
+            <select name="resultType" required>
+              <option value="year-only">Year-only marks</option>
+              <option value="combined">Combined result</option>
+            </select>
+          </label>
+          <div class="two-col">
+            <label>
+              Marks obtained *
+              <input name="marksObtained" type="number" min="0" step="0.01" placeholder="e.g. 580" required />
+            </label>
+            <label>
+              Maximum possible *
+              <input name="maximumPossible" type="number" min="1" step="0.01" value="600" required />
+            </label>
+          </div>
+          <div class="percent-box">
+            <span>Calculated percentage</span>
+            <strong id="percentage">—</strong>
+          </div>
+          <p class="hint">Enter the exact total and maximum shown on your official memo. Do not combine different exam periods unless you select the combined result type.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>04</span> Official marks memo *</legend>
+          <label class="dropzone" id="dropzone">
+            <input id="memo" name="memo" type="file" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" required />
+            <span class="drop-icon">⇧</span>
+            <strong>Choose your marks memo</strong>
+            <small>PDF, JPG, PNG or WEBP · Maximum 5 MB</small>
+            <em id="file-name">No file chosen</em>
+          </label>
+          <p class="hint">Upload a clear copy from your education board or an official board-issued memo provided by your school/college. Cover your Aadhaar number, date of birth, hall-ticket number, photo, QR codes and other unnecessary personal information. Keep your name, examination year, board and marks visible.</p>
+        </fieldset>
+
+        <fieldset>
+          <legend><span>05</span> Consent & declaration</legend>
+          <label class="check">
+            <input type="checkbox" name="reside" value="yes" required />
+            <span>I confirm that I reside within Pollopalli Gram Panchayat.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="accuracy" value="yes" required />
+            <span>I confirm the information is correct and agree that the organizer may use my details and memo to verify my result and identify merit students. My document will not be publicly displayed.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="consent" value="yes" required />
+            <span>I am 18 or older, or my parent/guardian has given permission for this submission.</span>
+          </label>
+        </fieldset>
+
+        <p class="form-error" id="form-error" hidden></p>
+        <p class="form-success" id="form-success" hidden></p>
+        <button class="submit" type="submit">Submit application</button>
+        <p class="hint center">Your entry will remain pending until reviewed by the organizer.</p>
+      </form>
+    </section>
+
+    <section class="info-grid">
+      <article>
+        <h3>Who can participate?</h3>
+        <p>Only students who reside within Pollopalli Gram Panchayat and have completed one of these exams:</p>
+        <ul class="exam-list">
+          <li><b>10</b> SSC / Class 10</li>
+          <li><b>I</b> Intermediate 1st Year</li>
+          <li><b>II</b> Intermediate 2nd Year</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Find your official memo</h3>
+        <p>Use your board’s official website to obtain your results or marks memorandum.</p>
+        <ul class="link-list">
+          <li><a href="https://bse.ap.gov.in" target="_blank" rel="noreferrer">AP SSC Results</a><span>Board of Secondary Education</span></li>
+          <li><a href="https://bie.ap.gov.in" target="_blank" rel="noreferrer">AP Intermediate</a><span>Board of Intermediate Education</span></li>
+          <li><a href="https://bse.telangana.gov.in" target="_blank" rel="noreferrer">Telangana SSC</a><span>Directorate of Government Examinations</span></li>
+          <li><a href="https://www.tgbie.cgg.gov.in" target="_blank" rel="noreferrer">Telangana Intermediate</a><span>Board of Intermediate Education</span></li>
+        </ul>
+      </article>
+      <article>
+        <h3>🔒 Private by design</h3>
+        <p>Student details and marks memos are accessible through the protected organizer dashboard, not a public leaderboard.</p>
+        <p class="fine">Independent community appreciation initiative, not affiliated with any government or education board.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Pollopalli Student Merit Gift</strong>
+    <span>Knowledge • Effort • Achievement</span>
+  </footer>
+  <script src="/app.js"></script>
+</body>
+</html>
